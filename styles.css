@@ -4068,3 +4068,165 @@ pre code {
     padding: 16px;
   }
 }
+
+/* 2027–28 Portal Opening Forecast Strip & Calendar Grid */
+.exam-window-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.exam-window-k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.exam-window-v {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
+
+.exam-window-v.is-official {
+  color: var(--status-green);
+}
+
+.exam-window-v.is-periodic {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.exam-forecast-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.exam-forecast-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.exam-forecast-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.exam-forecast-val.is-official {
+  color: var(--status-green);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  min-width: 0;
+}
+
+.cal-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-month {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cal-count {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.cal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cal-chip {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+
+.cal-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+}
+
+.cal-chip.is-official {
+  border-color: var(--status-green);
+  color: var(--status-green);
+}
+
+.cal-chip.is-flex {
+  color: var(--ink-secondary);
+  border-color: var(--border);
+}
+
+.cal-empty {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.cal-flex-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .cal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

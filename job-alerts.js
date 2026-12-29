@@ -38,6 +38,8 @@
     // Overview chart
     chartTabs: document.querySelectorAll('[data-chart-mode]'),
     overviewChart: document.getElementById('overview-chart'),
+    ovLegend: document.getElementById('ov-legend'),
+    ovFootnote: document.getElementById('ov-footnote'),
     // Filters & list
     qualPills: document.getElementById('qual-pills'),
     bodySelect: document.getElementById('filter-body'),
@@ -235,12 +237,97 @@
   }
 
   /* Overview Comparison Chart */
+  var MONTH_NAMES = ['Jan 2027', 'Feb 2027', 'Mar 2027', 'Apr 2027', 'May 2027', 'Jun 2027', 'Jul 2027', 'Aug 2027', 'Sep 2027', 'Oct 2027', 'Nov 2027', 'Dec 2027'];
+
+  function cadenceBadgeLabel(c) {
+    if (c === 'official-2027') return 'Official 2027 Calendar';
+    if (c === 'biannual') return 'Biannual (5-Yr Pattern)';
+    if (c === 'annual') return 'Annual (5-Yr Pattern)';
+    if (c === 'rolling') return 'Rolling Year-Round';
+    return 'Periodic / Vacancy-based';
+  }
+
   function renderOverviewChart() {
     if (!els.overviewChart) return;
     els.overviewChart.innerHTML = '';
 
     var mode = state.chartMode;
+    if (els.ovLegend) {
+      if (mode === 'calendar') {
+        els.ovLegend.innerHTML =
+          '<span class="ov-leg-item"><i class="ov-dot ov-dot-score" aria-hidden="true"></i>Official 2027 Calendar</span>' +
+          '<span class="ov-leg-item"><i class="ov-dot ov-dot-applied" aria-hidden="true"></i>Estimated (2022–26 Pattern)</span>' +
+          '<span class="ov-leg-item"><i class="ov-dot ov-dot-appeared" aria-hidden="true"></i>Rolling / Periodic</span>' +
+          '<span class="ov-leg-hint">Click any exam chip to inspect 5-yr history &amp; cutoffs &rarr;</span>';
+      } else {
+        els.ovLegend.innerHTML =
+          '<span class="ov-leg-item"><i class="ov-dot ov-dot-applied" aria-hidden="true"></i>Applied</span>' +
+          '<span class="ov-leg-item"><i class="ov-dot ov-dot-appeared" aria-hidden="true"></i>Appeared</span>' +
+          '<span class="ov-leg-item"><i class="ov-dot ov-dot-score" aria-hidden="true"></i>Score % (UR / Qualifying)</span>' +
+          '<span class="ov-leg-hint">Click any row to open full exam graph &rarr;</span>';
+      }
+    }
+    if (els.ovFootnote) {
+      els.ovFootnote.textContent = mode === 'calendar'
+        ? '2027–28 session opening windows are based on published 2027 calendars (UPSC) and 2022–2026 official notification months. Always confirm exact dates on the issuing portal.'
+        : 'Only exams with published official / PIB / RTI figures are plotted above. Exams with zone-wise or unpublished totals are clearly marked inside the directory below.';
+    }
+
     var rows;
+    if (mode === 'calendar') {
+      var grid = makeEl('div', 'cal-grid');
+      MONTH_NAMES.forEach(function (mLabel, idx) {
+        var mNum = idx + 1;
+        var matched = exams.filter(function (ex) {
+          return Array.isArray(ex.openMonths) && ex.openMonths.indexOf(mNum) !== -1;
+        });
+        var cell = makeEl('div', 'cal-cell');
+        var head = makeEl('div', 'cal-cell-head');
+        head.appendChild(makeEl('span', 'mono cal-month', mLabel));
+        head.appendChild(makeEl('span', 'mono cal-count', String(matched.length)));
+        cell.appendChild(head);
+
+        var chips = makeEl('div', 'cal-chips');
+        if (matched.length === 0) {
+          chips.appendChild(makeEl('span', 'mono cal-empty', 'No fixed annual opens'));
+        } else {
+          matched.forEach(function (ex) {
+            var cls = 'cal-chip ' + (ex.cadence === 'official-2027' ? 'is-official' : 'is-est');
+            var btn = makeEl('button', cls, ex.shortName);
+            btn.type = 'button';
+            btn.title = ex.name + ' — ' + ex.open2728;
+            btn.addEventListener('click', function () { openDrawer(ex.id, btn); });
+            chips.appendChild(btn);
+          });
+        }
+        cell.appendChild(chips);
+        grid.appendChild(cell);
+      });
+      els.overviewChart.appendChild(grid);
+
+      var flexible = exams.filter(function (ex) {
+        return !Array.isArray(ex.openMonths) || ex.openMonths.length === 0;
+      });
+      if (flexible.length > 0) {
+        var flexWrap = makeEl('div', 'cal-flex-box');
+        var flexHead = makeEl('div', 'cal-cell-head');
+        flexHead.appendChild(makeEl('span', 'mono cal-month', 'Rolling & Periodic (No Fixed Annual Month — Monitor Portal)'));
+        flexHead.appendChild(makeEl('span', 'mono cal-count', String(flexible.length) + ' exams'));
+        flexWrap.appendChild(flexHead);
+        var flexChips = makeEl('div', 'cal-chips');
+        flexible.forEach(function (ex) {
+          var btn = makeEl('button', 'cal-chip is-flex', ex.shortName);
+          btn.type = 'button';
+          btn.title = ex.name + ' — ' + ex.open2728;
+          btn.addEventListener('click', function () { openDrawer(ex.id, btn); });
+          flexChips.appendChild(btn);
+        });
+        flexWrap.appendChild(flexChips);
+        els.overviewChart.appendChild(flexWrap);
+      }
+      return;
+    }
+
     if (mode === 'applicants') {
       rows = exams.filter(function (e) { return typeof e.applied === 'number'; })
         .slice()
@@ -346,6 +433,7 @@
       if (q) {
         var hay = [
           ex.name, ex.shortName, ex.body, ex.streamLabel, ex.posts, ex.cycle, ex.stages,
+          ex.open2728 || '', ex.history5y || '', ex.cadence || '',
           ex.quals.map(function (id) { return qualLabelMap[id] || id; }).join(' ')
         ].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -353,7 +441,11 @@
       return true;
     });
 
-    if (state.sort === 'name-asc') {
+    if (state.sort === 'window-asc') {
+      list.sort(function (a, b) {
+        return (a.openMonthRank || 14) - (b.openMonthRank || 14) || a.name.localeCompare(b.name);
+      });
+    } else if (state.sort === 'name-asc') {
       list.sort(function (a, b) { return a.name.localeCompare(b.name); });
     } else if (state.sort === 'body-asc') {
       list.sort(function (a, b) { return a.body.localeCompare(b.body) || a.name.localeCompare(b.name); });
@@ -473,6 +565,13 @@
       }
       scoreBox.appendChild(sTrack);
       card.appendChild(scoreBox);
+
+      // 2027–28 Expected Portal Window strip
+      var winRow = makeEl('div', 'exam-window-strip');
+      winRow.appendChild(makeEl('span', 'mono exam-window-k', '27–28 Portal'));
+      var wCls = 'mono exam-window-v' + (ex.cadence === 'official-2027' ? ' is-official' : (ex.cadence === 'periodic' ? ' is-periodic' : ''));
+      winRow.appendChild(makeEl('span', wCls, ex.open2728 || 'Check official portal'));
+      card.appendChild(winRow);
 
       // Footer actions
       var foot = makeEl('div', 'exam-card-foot');
@@ -659,7 +758,21 @@
     }
     els.body.appendChild(scoreSec);
 
-    // 4. Notes & Official Links
+    // 4. 5-Year Portal Pattern (2022–2026) & Expected 2027–28 Window
+    var calSec = makeEl('section', 'exam-drawer-section');
+    calSec.appendChild(makeEl('h3', '', '2027–28 Portal Opening & 5-Year Pattern (2022–2026)'));
+    var calBox = makeEl('div', 'exam-forecast-box');
+    var calTop = makeEl('div', 'exam-forecast-top');
+    calTop.appendChild(makeEl('span', 'mono exam-forecast-val' + (ex.cadence === 'official-2027' ? ' is-official' : ''), ex.open2728 || 'Check official portal'));
+    calTop.appendChild(makeEl('span', 'badge' + (ex.cadence === 'official-2027' ? ' badge-solid' : ''), cadenceBadgeLabel(ex.cadence)));
+    calBox.appendChild(calTop);
+    if (ex.history5y) {
+      calBox.appendChild(makeEl('p', 'drawer-muted-note', ex.history5y));
+    }
+    calSec.appendChild(calBox);
+    els.body.appendChild(calSec);
+
+    // 5. Notes & Official Links
     var srcSec = makeEl('section', 'exam-drawer-section');
     srcSec.appendChild(makeEl('h3', '', 'Notes & Official Source'));
     if (ex.note) srcSec.appendChild(makeEl('p', 'drawer-muted-note', ex.note));

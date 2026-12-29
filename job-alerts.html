@@ -179,19 +179,20 @@
           <div class="ov-mode-tabs" role="tablist" aria-label="Comparison chart metric">
             <button type="button" class="filter-pill active" data-chart-mode="applicants" role="tab" aria-selected="true">Applicants &amp; Appeared</button>
             <button type="button" class="filter-pill" data-chart-mode="cutoffs" role="tab" aria-selected="false">Cutoff Score %</button>
+            <button type="button" class="filter-pill" data-chart-mode="calendar" role="tab" aria-selected="false">2027–28 Portal Timeline</button>
           </div>
         </div>
 
         <div class="ov-card reveal">
-          <div class="ov-legend mono">
+          <div class="ov-legend mono" id="ov-legend">
             <span class="ov-leg-item"><i class="ov-dot ov-dot-applied" aria-hidden="true"></i>Applied</span>
             <span class="ov-leg-item"><i class="ov-dot ov-dot-appeared" aria-hidden="true"></i>Appeared</span>
             <span class="ov-leg-item"><i class="ov-dot ov-dot-score" aria-hidden="true"></i>Score % (UR / Qualifying)</span>
             <span class="ov-leg-hint">Click any row to open full exam graph &rarr;</span>
           </div>
           <div class="ov-list" id="overview-chart"></div>
-          <p class="ov-footnote mono">
-            Only exams with published official / PIB / RTI figures are plotted above. Exams with zone-wise or unpublished totals are clearly marked inside the directory below.
+          <p class="ov-footnote mono" id="ov-footnote">
+            Only exams with published official / PIB / RTI figures are plotted above. Expected 2027–28 portal windows are based on 2022–2026 official calendars and past notices (marked <strong>Official</strong> where the 2027 calendar is published).
           </p>
         </div>
       </div>
@@ -205,7 +206,7 @@
             <p class="section-eyebrow mono">02 / Exam &amp; Job List</p>
             <h2 class="section-title">Find exams by qualification.</h2>
           </div>
-          <span class="badge">UPSC · SSC · RRB · Defence · Tax · Teaching · Refinery · JE</span>
+          <span class="badge" style="white-space: normal; max-width: 100%; line-height: 1.45; text-align: left;">UPSC · SSC · RRB · Defence · Tax · Teaching · Refinery · JE</span>
         </div>
 
         <!-- Top Filter & Sort Controls -->
@@ -227,6 +228,7 @@
               <label for="sort-exams" class="mono exam-control-lbl">Sort By</label>
               <select id="sort-exams" class="exam-select">
                 <option value="default">Major Bodies First</option>
+                <option value="window-asc">2027–28 Portal Opening (Jan &rarr; Dec)</option>
                 <option value="applicants-desc">Most Applicants (Verified)</option>
                 <option value="cutoff-desc">Highest Cutoff % (Verified)</option>
                 <option value="qual-asc">Qualification (10th &rarr; Degree)</option>
@@ -343,7 +345,8 @@
           </p>
 
           <div class="footer-emails">
-            <a href="mailto:circumnet@circumnet.com" class="mono footer-email-link">circumnet@circumnet.com</a>
+            <a href="mailto:email@circumnet.com" class="mono footer-email-link">email@circumnet.com</a>
+            <a href="mailto:samir@circumnet.com" class="mono footer-email-link">samir@circumnet.com</a>
           </div>
 
           <div class="social-row footer-socials">

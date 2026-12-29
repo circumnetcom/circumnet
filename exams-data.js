@@ -1800,3 +1800,114 @@ window.CIRCUMNET_EXAMS = {
     }
   ]
 };
+
+/* ==========================================================================
+   5-Year Portal Analysis (2022–2026) & Expected 2027–28 Opening Windows
+   - `official-2027`: Published in the official 2027 annual calendar (UPSC).
+   - `annual` / `biannual`: Derived from 2022–2026 calendars & past notices.
+   - `rolling` / `periodic`: Vacancy-based or multi-unit; no fixed single month.
+   ========================================================================== */
+(function attachForecast2728() {
+  var map = {
+    /* UPSC (Official 2027 Annual Calendar — upsc.gov.in) */
+    'upsc-cse': { cadence: 'official-2027', month: 1, open2728: 'Jan 13 – Feb 2, 2027 (Official)', months: [1], history5y: 'Fixed annual UPSC calendar (Jan–Feb). 2027 Prelims scheduled May 23, 2027; Mains Aug 20, 2027.' },
+    'upsc-capf': { cadence: 'official-2027', month: 2, open2728: 'Feb 17 – Mar 9, 2027 (Official)', months: [2], history5y: 'Fixed annual UPSC calendar (Feb–Mar). 2027 written exam scheduled Jul 4, 2027.' },
+    'upsc-nda': { cadence: 'official-2027', month: 5, open2728: 'May 12 – Jun 1, 2027 (II · Official)', months: [5, 12], history5y: 'Biannual UPSC calendar. NDA I 2027 closed Dec 22, 2026 (exam Apr 11); NDA II opens May 12, 2027 (exam Sep 19).' },
+    'upsc-cds': { cadence: 'official-2027', month: 5, open2728: 'May 12 – Jun 1, 2027 (II · Official)', months: [5, 12], history5y: 'Biannual UPSC calendar. CDS I 2027 closed Dec 22, 2026 (exam Apr 11); CDS II opens May 12, 2027 (exam Sep 19).' },
+    'upsc-epfo': { cadence: 'periodic', month: 14, open2728: 'Periodic — check 2027–28 notices', months: [], history5y: 'Vacancy-based recruitment across 2022–2026; not part of the fixed annual UPSC calendar.' },
+
+    /* SSC (Annual Tentative Calendar Pattern) */
+    'ssc-steno': { cadence: 'annual', month: 4, open2728: 'Est. Apr 2027', months: [4], history5y: 'SSC calendar pattern: typically advertised around Apr; CBT held around Sep.' },
+    'ssc-sel': { cadence: 'annual', month: 3, open2728: 'Est. Q1–Q2 2027', months: [3], history5y: 'Selection Post Phase notices typically open in the first half of the year; verify 2027–28 SSC calendar.' },
+    'ssc-cgl': { cadence: 'annual', month: 5, open2728: 'Est. May–Jun 2027', months: [5, 6], history5y: '2022–2026 SSC pattern: notifications typically release May–Jun; Tier-I around Sep–Oct.' },
+    'ssc-mts': { cadence: 'annual', month: 7, open2728: 'Est. Jun–Aug 2027', months: [7, 8], history5y: '2022–2026 SSC calendar pattern: typically advertised around mid-year (Aug in recent calendar).' },
+    'ssc-chsl': { cadence: 'annual', month: 9, open2728: 'Est. Sep 2027 (check Apr–Sep)', months: [9], history5y: 'Recent SSC calendars placed CHSL between Apr–Jun and Sep; Tier-I typically Nov–Dec.' },
+    'ssc-cpo': { cadence: 'annual', month: 9, open2728: 'Est. Sep 2027', months: [9], history5y: 'SSC calendar pattern: typically advertised around Sep; Paper-I around Oct–Nov.' },
+    'ssc-je': { cadence: 'annual', month: 9, open2728: 'Est. Sep 2027', months: [9], history5y: 'SSC calendar pattern: typically advertised around Sep; Paper-I around Nov.' },
+    'ssc-gd': { cadence: 'annual', month: 10, open2728: 'Est. Sep–Nov 2027', months: [9, 10, 11], history5y: '2022–2026 SSC pattern: notifications release Sep–Nov; CBT conducted Jan–Mar the following year.' },
+
+    /* RRB (Official Annual Recruitment Calendar Q1–Q4 structure since 2024) */
+    'rrb-alp': { cadence: 'annual', month: 2, open2728: 'Est. Jan–Mar 2027 (Q1)', months: [1, 2, 3], history5y: 'RRB annual calendar (introduced 2024) maps ALP to Q1 (draft CEN proposal typically Feb).' },
+    'rrb-je': { cadence: 'annual', month: 8, open2728: 'Est. Jul–Sep 2027 (Q3)', months: [7, 8, 9], history5y: 'RRB annual calendar maps JE / DMS / CMA to Q3 (draft proposal typically Jul).' },
+    'rrb-ntpc-grad': { cadence: 'annual', month: 8, open2728: 'Est. Jul–Sep 2027 (Q3)', months: [7, 8, 9], history5y: 'RRB annual calendar maps NTPC Graduate posts to Q3 (draft proposal typically Aug).' },
+    'rrb-ntpc-ug': { cadence: 'annual', month: 8, open2728: 'Est. Jul–Sep 2027 (Q3)', months: [7, 8, 9], history5y: 'RRB annual calendar maps NTPC Undergraduate (12th) posts to Q3 (draft proposal typically Aug).' },
+    'rrb-group-d': { cadence: 'annual', month: 11, open2728: 'Est. Oct–Dec 2027 (Q4)', months: [10, 11, 12], history5y: 'RRB annual calendar maps Level-1 (Group D) to Q4 (draft proposal typically Oct).' },
+    'rrb-rpf': { cadence: 'periodic', month: 14, open2728: 'Periodic — check RRB 2027 notices', months: [], history5y: 'Not fixed annually across 2022–2026; monitor rrbapply.gov.in for CEN announcements.' },
+
+    /* Banking & Insurance (Verified 2022–2026 notification months) */
+    'ibps-rrb': { cadence: 'annual', month: 6, open2728: 'Est. Jun–Jul 2027', months: [6, 7], history5y: 'IBPS calendar pattern (released mid-Jan yearly; 2027–28 due Jan 2027): RRB PO & Clerk typically open Jun–Jul.' },
+    'ibps-po': { cadence: 'annual', month: 7, open2728: 'Est. Jul–Aug 2027', months: [7, 8], history5y: '2022: Aug · 2023: Aug · 2024: Aug · 2025: Jul · 2026: Jul.' },
+    'ibps-clerk': { cadence: 'annual', month: 7, open2728: 'Est. Jul–Aug 2027', months: [7, 8], history5y: '2022: Jun 30 · 2023: Jul 1 · 2024: Jul · 2025: Jul 31 · 2026: Jul–Aug.' },
+    'sbi-po': { cadence: 'annual', month: 6, open2728: 'Est. Jun–Sep 2027', months: [6, 7, 8, 9], history5y: '2022: Sep · 2023: Sep · 2024: Dec · 2025: Jun · 2026: Jun (no advance annual calendar).' },
+    'sbi-clerk': { cadence: 'annual', month: 9, open2728: 'Est. Aug–Nov 2027', months: [8, 9, 10, 11], history5y: '2022: Sep · 2023: Nov · 2024: Late-yr · 2026: Aug (dynamic administrative cycle).' },
+    'rbi-grade-b': { cadence: 'annual', month: 6, open2728: 'Est. Apr–Sep 2027', months: [5, 6, 7], history5y: '2022: Mar · 2023: May · 2024: Jul · 2025: Sep · 2026: Apr–Jun.' },
+    'nabard-grade-a': { cadence: 'annual', month: 10, open2728: 'Est. Jul–Dec 2027', months: [7, 11, 12], history5y: '2022: Jul · 2023: Sep · 2024: Jul · 2025: Nov · 2026: Dec.' },
+    'lic-aao': { cadence: 'periodic', month: 14, open2728: 'Periodic — check licindia.in', months: [], history5y: 'Not fixed annually across 2022–2026; issued strictly on vacancy requirement.' },
+
+    /* Income Tax & CBIC (Recruited via SSC CGL / Steno / MTS cycles) */
+    'income-tax-inspector': { cadence: 'annual', month: 5, open2728: 'Est. May–Jun 2027 (via SSC CGL)', months: [5, 6], history5y: 'Regular Inspector/TA follow SSC CGL (May–Jun); Steno ~Apr; MTS ~Jun–Aug; sports quota regional.' },
+    'cbic-gst-customs': { cadence: 'annual', month: 5, open2728: 'Est. May–Jun 2027 (via SSC CGL)', months: [5, 6], history5y: 'Inspector / PO / Examiner follow SSC CGL (May–Jun); Havaldar follows SSC MTS (Jun–Aug).' },
+
+    /* Defence & Paramilitary */
+    'agniveer': { cadence: 'annual', month: 2, open2728: 'Est. Feb–Mar 2027 (Army CEE)', months: [2, 3], history5y: 'Army CEE: 2023 Feb · 2024 Feb · 2025 Feb · 2026 Feb 12; Navy SSR/MR typically Feb–Apr.' },
+    'navy-incet-ssr': { cadence: 'annual', month: 3, open2728: 'Est. Feb–Apr 2027 (SSR/MR)', months: [2, 3, 4], history5y: 'SSR/MR: 2023 Feb–Jun · 2024 Feb–Mar · 2025 Mar–Apr · 2026 Mar (INCET civilian is periodic).' },
+    'afcat': { cadence: 'biannual', month: 5, open2728: 'Est. May–Jun & Nov–Dec 2027', months: [5, 6, 11, 12], history5y: 'Consistent biannual 2022–2026: AFCAT-1 opens Nov–Dec (exam Jan–Feb); AFCAT-2 opens May–Jun (exam Aug).' },
+    'territorial-army': { cadence: 'annual', month: 6, open2728: 'Est. May–Jul 2027', months: [5, 6, 7], history5y: '2022–2026 pattern: typically notified May–Jul; written exam usually Sep–Oct.' },
+    'icg-navik-yantrik': { cadence: 'biannual', month: 8, open2728: 'Est. Jul–Oct 2027', months: [7, 8, 9, 10], history5y: '2022–2026 shifted between Jun–Jul and Sep–Oct (2026 cycle for 2027 batches opened around Oct).' },
+    'capf-hcm-tradesman': { cadence: 'periodic', month: 14, open2728: 'Periodic — force-wise notices', months: [], history5y: 'BSF, CISF, CRPF, ITBP & SSB issue independent vacancy-based notices across the year.' },
+
+    /* Teaching */
+    'ctet': { cadence: 'biannual', month: 4, open2728: 'Est. Q1–Q2 & Q3–Q4 2027', months: [4, 5, 9, 10], history5y: '2022: Nov · 2023: Apr/May · 2024: Mar & Sep · 2025: Oct · 2026: May (ext. Aug–Sep).' },
+    'ugc-net': { cadence: 'biannual', month: 4, open2728: 'Est. Mar–May & Sep–Nov 2027', months: [3, 4, 5, 9, 10, 11], history5y: '2022: Dec · 2023: May & Sep–Oct · 2024: Apr–May & Nov · 2025: Feb–Mar & Sep–Oct · 2026: Apr 29 & Oct.' },
+    'kvs-teaching': { cadence: 'periodic', month: 14, open2728: 'Periodic — vacancy-based', months: [], history5y: 'Irregular multi-year drives across 2022–2026; monitor kvsangathan.nic.in.' },
+    'nvs-teaching': { cadence: 'periodic', month: 14, open2728: 'Periodic — vacancy-based', months: [], history5y: 'Irregular multi-year drives across 2022–2026; monitor navodaya.gov.in.' },
+    'dsssb-teaching': { cadence: 'rolling', month: 13, open2728: 'Rolling — post-code wise', months: [], history5y: 'DSSSB issues multiple teaching & clerical post-code advertisements throughout each year.' },
+    'emrs-teaching': { cadence: 'periodic', month: 14, open2728: 'Periodic — vacancy-based', months: [], history5y: 'Irregular drives across 2022–2026; monitor emrs.tribal.gov.in.' },
+
+    /* Refinery & Petrochemicals (Unit-wise / Vacancy-based) */
+    'iocl-refinery-jea': { cadence: 'periodic', month: 14, open2728: 'Periodic — refinery-wise notices', months: [], history5y: 'Unit-wise advertisements released irregularly across 2022–2026; monitor iocl.com.' },
+    'bpcl-refinery': { cadence: 'periodic', month: 14, open2728: 'Periodic — unit-wise notices', months: [], history5y: 'Vacancy-based notices for Mumbai, Kochi & Bina refineries across 2022–2026.' },
+    'hpcl-refinery': { cadence: 'periodic', month: 14, open2728: 'Periodic — unit-wise notices', months: [], history5y: 'Vacancy-based notices for Mumbai & Visakh refineries across 2022–2026.' },
+    'mrpl-refinery': { cadence: 'periodic', month: 14, open2728: 'Periodic — vacancy-based', months: [], history5y: 'Irregular technical & trainee notices across 2022–2026; monitor mrpl.co.in.' },
+    'cpcl-refinery': { cadence: 'periodic', month: 14, open2728: 'Periodic — vacancy-based', months: [], history5y: 'Irregular JEA & trainee notices across 2022–2026; monitor cpcl.co.in.' },
+
+    /* Dedicated Junior Engineering (JE) */
+    'powergrid-ntpc-nhpc-je': { cadence: 'periodic', month: 14, open2728: 'Periodic — PSU-wise notices', months: [], history5y: 'POWERGRID, NTPC & NHPC issue independent Diploma Trainee ads across 2022–2026.' },
+    'dmrc-metro-je': { cadence: 'periodic', month: 14, open2728: 'Periodic — metro-wise notices', months: [], history5y: 'DMRC and city metro corporations release independent vacancy-based JE notices.' },
+    'dsssb-pwd-mcd-je': { cadence: 'rolling', month: 13, open2728: 'Rolling — post-code wise', months: [], history5y: 'DSSSB issues civic JE advertisements periodically throughout each year.' },
+    'sail-bhel-gail-je': { cadence: 'periodic', month: 14, open2728: 'Periodic — plant-wise notices', months: [], history5y: 'Independent OCTT / ACTT / trainee ads issued per plant across 2022–2026.' },
+    'uppcl-state-je': { cadence: 'periodic', month: 14, open2728: 'Periodic — state-wise notices', months: [], history5y: 'State DISCOMs & GENCOs issue independent vacancy-based JE/TG-2 notices.' },
+    'aai-atc-je': { cadence: 'periodic', month: 14, open2728: 'Periodic — operational demand', months: [], history5y: 'Released periodically based on ATC/technical vacancies across 2022–2026.' },
+
+    /* PSU / Scientific / Postal / Central */
+    'india-post-gds': { cadence: 'biannual', month: 1, open2728: 'Est. Jan–Feb & Jul–Aug 2027', months: [1, 2, 7, 8], history5y: '2022: May · 2023: Jan & May/Jul · 2024: Jul · 2025: Jan · 2026: Jan & Aug.' },
+    'drdo-ceptam': { cadence: 'periodic', month: 14, open2728: 'Periodic — multi-year cycle', months: [], history5y: 'Not annual; irregular CEPTAM cycles across 2022–2026.' },
+    'isro-tech': { cadence: 'rolling', month: 13, open2728: 'Rolling — centre-wise notices', months: [], history5y: 'VSSC, SDSC, URSC, SAC & other ISRO centres advertise independently year-round.' },
+    'psu-apprentice': { cadence: 'rolling', month: 13, open2728: 'Rolling — year-round slots', months: [], history5y: 'IOCL, ONGC, BHEL & NTPC open 1-year apprentice batches continuously across the year.' },
+    'barc-st': { cadence: 'periodic', month: 14, open2728: 'Periodic — DAE cycle', months: [], history5y: 'Irregular DAE recruitment cycles across 2022–2026; monitor barc.gov.in.' },
+    'npcil-st': { cadence: 'rolling', month: 13, open2728: 'Rolling — site-wise notices', months: [], history5y: 'Nuclear power sites issue independent trainee notices throughout each year.' },
+    'fci-ag3': { cadence: 'periodic', month: 14, open2728: 'Periodic — multi-year cycle', months: [], history5y: 'Irregular multi-year drives across 2022–2026; monitor recruitmentfci.in.' },
+    'epfo-ssa': { cadence: 'periodic', month: 14, open2728: 'Periodic — multi-year cycle', months: [], history5y: 'Not fixed annually across 2022–2026 (2023 cycle benchmark).' },
+    'esic-udc-mts': { cadence: 'periodic', month: 14, open2728: 'Periodic — region-wise notices', months: [], history5y: 'Irregular regional drives across 2022–2026; monitor esic.gov.in.' },
+
+    /* State */
+    'state-psc-police': { cadence: 'rolling', month: 13, open2728: 'Rolling — state-wise calendars', months: [], history5y: 'State PSCs & Police Boards issue independent notifications throughout each year.' }
+  };
+
+  window.CIRCUMNET_EXAMS.exams.forEach(function (ex) {
+    var f = map[ex.id];
+    if (f) {
+      ex.cadence = f.cadence;
+      ex.openMonthRank = f.month;
+      ex.open2728 = f.open2728;
+      ex.openMonths = f.months;
+      ex.history5y = f.history5y;
+    } else {
+      ex.cadence = 'periodic';
+      ex.openMonthRank = 14;
+      ex.open2728 = 'Check official portal';
+      ex.openMonths = [];
+      ex.history5y = 'No fixed annual calendar verified.';
+    }
+  });
+})();
