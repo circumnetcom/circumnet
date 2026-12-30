@@ -1,7 +1,7 @@
 {
   "name": "CircumNet",
   "short_name": "CircumNet",
-  "description": "Blogs, news, engineering study notes, further studies roadmaps, and government & PSU exam alerts on circumnet.com.",
+  "description": "Blogs, news, engineering study notes, and government & PSU exam alerts on circumnet.com.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
